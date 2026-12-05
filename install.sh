@@ -232,7 +232,7 @@ if ! sudo nft list table inet pluto_sandbox >/dev/null; then
     exit 1
 fi
 
-exec sudo -u "$SANDBOX_USER" podman run -it --rm \
+exec sudo -u "$SANDBOX_USER" podman run -it --rm --init \
     --umask=0002 \
     --userns=keep-id --group-add keep-groups \
     --user "$(id -u "$SANDBOX_USER"):$(id -g "$SANDBOX_USER")" \

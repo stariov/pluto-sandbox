@@ -88,6 +88,7 @@ The `podman run` options:
 | Option | Why |
 |---|---|
 | `-it --rm` | Interactive terminal; the container is deleted after the session (state lives in the volume). |
+| `--init` | A tiny init (catatonit) runs as PID 1 and reaps orphaned zombies; Claude itself does not, so without it they pile up until the pids limit is hit. |
 | `--umask=0002` | Files Claude creates are group-writable, so your user can edit them. |
 | `--userns=keep-id` | The container user keeps the sandbox user's UID, so file ownership on the host is correct. |
 | `--group-add keep-groups` | Keeps the sandbox user's membership in `pluto-projects`, which grants access to the shared folder. |
