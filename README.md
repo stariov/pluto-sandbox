@@ -68,7 +68,8 @@ claude
   You and the sandbox user are both members, which lets you both work on the
   same files.
 - **Container limits:** no capabilities, no privilege escalation, 4 GB memory,
-  2 CPUs, 256 processes.
+  2 CPUs, 1024 processes (threads count too). A tiny init process cleans up
+  finished processes that Claude itself would leave behind.
 - **Claude's data** (binary, login, history) lives in the Podman volume
   `claude-home`. It survives restarts and re-installs.
 - **Network:** a firewall rule on the host (nftables, loaded at boot) lets the
